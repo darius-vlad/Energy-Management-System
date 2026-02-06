@@ -1,0 +1,50 @@
+# --- GLOBAL SETTINGS ---
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+# --- LOGGING ---
+log:
+  level: INFO
+
+accessLog:
+  filePath: "/var/log/traefik/access.log"
+  format: common
+
+# --- API & DASHBOARD ---
+api:
+  dashboard: true
+  insecure: true # Warning: Exposes dashboard on port 8080 without password
+
+# --- ENTRYPOINTS ---
+entryPoints:
+  web:
+    address: ":80"
+
+  # Uncomment if you want to configure HTTPS later
+  # websecure:
+  #   address: ":443"
+
+# --- PROVIDERS ---
+providers:
+  # 1. Docker Provider (Swarm Mode)
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    # CRITICAL FOR SWARM:
+    swarmMode: true
+    # This must match the name of the overlay network in your docker-stack.yml
+    network: app-network
+
+  # 2. File Provider (For dynamic middlewares.yml)
+  file:
+    directory: "/etc/traefik/dynamic"
+    watch: true
+
+# --- PLUGINS ---
+# Required to download the JWT middleware
+experimental:
+  plugins:
+    jwt:
+      moduleName: "github.com/agilezebra/jwt-middleware"
+      version: "v1.3.2"

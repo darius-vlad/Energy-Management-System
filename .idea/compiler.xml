@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="CustomerSupport-Microservice" />
+        <module name="Monitoring-Microservice" />
+        <module name="Auth-Microservice" />
+        <module name="Websocket-Microservice" />
+        <module name="Device-Microservice" />
+        <module name="User-Microservice" />
+        <module name="LoadBalancing-Microservice" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="LoadBalancer-Microservice" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Auth-Microservice" options="-parameters" />
+      <module name="CustomerSupport-Microservice" options="-parameters" />
+      <module name="Device-Microservice" options="-parameters" />
+      <module name="LoadBalancer-Microservice" options="-parameters" />
+      <module name="LoadBalancing-Microservice" options="-parameters" />
+      <module name="Monitoring-Microservice" options="-parameters" />
+      <module name="User-Microservice" options="-parameters" />
+      <module name="Websocket-Microservice" options="-parameters" />
+    </option>
+  </component>
+</project>

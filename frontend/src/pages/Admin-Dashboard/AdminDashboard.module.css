@@ -1,0 +1,71 @@
+.adminDashboardContainer {
+    padding: 2rem;
+    background-color: #1f2833; /* Main dark background */
+    min-height: 100vh; /* Full viewport height */
+    color: #c5c6c7; /* Light text color */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center horizontally */
+    justify-content: center; /* Center vertically */
+    text-align: center; /* Center text within elements */
+}
+
+.dashboardTitle {
+    color: #66fcf1; /* Bright accent color for the title */
+    margin-bottom: 3rem !important; /* Add more space below title for buttons */
+    font-size: 2.8rem !important; /* Make title larger */
+    font-weight: bold;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #45a29e; /* Consistent underline */
+    width: fit-content; /* Ensure border only spans text */
+}
+
+.buttonContainer {
+    display: flex;
+    gap: 2.5rem; /* Space between buttons */
+    flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+    justify-content: center; /* Center buttons if they wrap */
+    max-width: 90%; /* Prevent buttons from taking full width on very large screens */
+}
+
+.dashboardButton {
+    /* Override Material-UI's default styles to match our theme */
+    background-color: #45a29e !important; /* Accent background */
+    color: #1f2833 !important; /* Dark text on accent */
+    padding: 1.8rem 3.5rem !important; /* Make buttons "big" */
+    font-size: 1.4rem !important; /* Larger font size */
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+    min-width: 280px; /* Ensure a minimum size for the "big" buttons */
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.4) !important; /* Subtle shadow */
+}
+
+.dashboardButton:hover {
+    background-color: #66fcf1 !important; /* Brighter accent on hover */
+    color: #0b0c10 !important; /* Darker text on hover */
+    box-shadow: 0px 10px 20px rgba(102, 252, 241, 0.3) !important; /* Accentuated shadow on hover */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .dashboardTitle {
+        font-size: 2rem !important;
+        margin-bottom: 2rem !important;
+    }
+
+    .buttonContainer {
+        flex-direction: column; /* Stack buttons vertically on small screens */
+        gap: 1.5rem;
+    }
+
+    .dashboardButton {
+        padding: 1.5rem 2.5rem !important;
+        font-size: 1.2rem !important;
+        min-width: unset; /* Remove min-width to allow full width */
+        width: 100%; /* Make buttons full width in column layout */
+        max-width: 300px; /* Max width to prevent them from being too wide on narrow screens */
+        margin: 0 auto; /* Center individual buttons */
+    }
+}

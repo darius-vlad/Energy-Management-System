@@ -1,0 +1,231 @@
+.adminChatContainer {
+    display: flex;
+    height: 100vh;
+    background-color: #0b0c10;
+    color: #c5c6c7;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 300px;
+    background-color: #1f2833;
+    border-right: 1px solid #45a29e;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebarHeader {
+    padding: 20px;
+    border-bottom: 1px solid #45a29e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebarHeader h3 {
+    margin: 0;
+    color: #66fcf1;
+}
+
+.badge {
+    background: #45a29e;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: white;
+    font-size: 0.8rem;
+}
+
+.userList {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.userItem {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid rgba(69, 162, 158, 0.2);
+}
+
+.userItem:hover {
+    background-color: rgba(102, 252, 241, 0.1);
+}
+
+.activeUser {
+    background-color: rgba(102, 252, 241, 0.2);
+    border-left: 4px solid #66fcf1;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #45a29e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    color: white;
+}
+
+.userInfo {
+    flex: 1;
+    overflow: hidden;
+}
+
+.userName {
+    display: block;
+    font-weight: 600;
+    color: #fff;
+}
+
+.lastMsg {
+    display: block;
+    font-size: 0.8rem;
+    color: #aaa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.unreadBadge {
+    background-color: #ff4757;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.emptyState {
+    padding: 20px;
+    text-align: center;
+    color: #888;
+}
+
+/* --- CHAT AREA --- */
+.chatArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #0b0c10;
+}
+
+.chatHeader {
+    padding: 15px 20px;
+    background-color: #1f2833;
+    border-bottom: 1px solid #45a29e;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.chatHeader h2 {
+    margin: 0;
+    color: #66fcf1;
+    font-size: 1.2rem;
+}
+
+.messagesList {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.messageRow {
+    display: flex;
+    width: 100%;
+}
+
+.sent {
+    justify-content: flex-end;
+}
+
+.received {
+    justify-content: flex-start;
+}
+
+.bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    position: relative;
+}
+
+.sent .bubble {
+    background-color: #66fcf1;
+    color: #0b0c10;
+    border-bottom-right-radius: 4px;
+}
+
+.received .bubble {
+    background-color: #1f2833;
+    color: #fff;
+    border: 1px solid #45a29e;
+    border-bottom-left-radius: 4px;
+}
+
+.time {
+    display: block;
+    font-size: 0.7rem;
+    margin-top: 5px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+/* --- INPUT --- */
+.inputArea {
+    padding: 20px;
+    background-color: #1f2833;
+    display: flex;
+    gap: 10px;
+}
+
+.input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid #45a29e;
+    background-color: #0b0c10;
+    color: white;
+    outline: none;
+}
+
+.input:focus {
+    border-color: #66fcf1;
+}
+
+.sendBtn {
+    background-color: #66fcf1;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sendBtn:hover {
+    transform: scale(1.1);
+}
+
+.noSelection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #45a29e;
+}

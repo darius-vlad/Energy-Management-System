@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/ConsumptionGenerator.iml" filepath="$PROJECT_DIR$/ConsumptionGenerator.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/ds2025_30241_vlad_darius_assignment_1.iml" filepath="$PROJECT_DIR$/.idea/ds2025_30241_vlad_darius_assignment_1.iml" />
+      <module fileurl="file://$PROJECT_DIR$/frontend.iml" filepath="$PROJECT_DIR$/frontend.iml" />
+    </modules>
+  </component>
+</project>

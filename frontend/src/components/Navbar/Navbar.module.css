@@ -1,0 +1,120 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 2rem;
+    background-color: #0b0c10;
+    color: #c5c6c7;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #66fcf1;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.navLinks {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* --- Auth Buttons (Login/Signup) --- */
+.navButton {
+    padding: 0.5rem 1rem;
+    color: #66fcf1;
+    background-color: transparent;
+    border: 1px solid #45a29e;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.navButton:hover {
+    background-color: #45a29e;
+    color: #0b0c10;
+    box-shadow: 0 0 10px rgba(69, 162, 158, 0.4);
+}
+
+.userSection {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Removed .iconButton and .badge classes as requested */
+
+.avatarContainer {
+    position: relative;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    background-color: #45a29e;
+    color: #0b0c10;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.avatar:hover {
+    border-color: #66fcf1;
+    transform: scale(1.05);
+}
+
+.dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background-color: #1f2833;
+    border: 1px solid #45a29e;
+    border-radius: 8px;
+    width: 150px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    overflow: hidden;
+    flex-direction: column;
+    display: flex;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.dropdownItem {
+    padding: 10px 15px;
+    color: #c5c6c7;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.dropdownItem:hover {
+    background-color: #45a29e;
+    color: #0b0c10;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

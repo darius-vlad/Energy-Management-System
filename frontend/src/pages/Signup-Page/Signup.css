@@ -1,0 +1,26 @@
+.signup-window {
+    background-color: #1f2833;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.signup-container {
+    background-color: #0b0c10;
+    width: 100%;
+    max-width: 450px;
+    padding: 3rem 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0px 15px 25px -5px rgba(0, 0, 0, 0.7);
+    box-sizing: border-box;
+}
+
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1.5rem;
+}

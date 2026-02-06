@@ -1,0 +1,327 @@
+version: '3.8'
+
+services:
+  # --- INFRASTRUCTURE ---
+
+  rabbitmq:
+    image: rabbitmq:management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: darius
+      RABBITMQ_DEFAULT_PASS: darius
+    # Note: Removed configs/rabbitmq-plugins because management image has it enabled by default
+    volumes:
+      - rabbitmq-lib:/var/lib/rabbitmq/
+      - rabbitmq-log:/var/log/rabbitmq
+    networks:
+      - proxy-network
+    deploy:
+      replicas: 1
+
+  traefik:
+    image: traefik:v3.0
+    command:
+      - "--api.insecure=true"
+      - "--providers.swarm=true"  # Required for Traefik v3 Swarm
+      - "--providers.swarm.exposedbydefault=false"
+      - "--providers.file.directory=/etc/traefik/dynamic"
+      - "--entrypoints.web.address=:80"
+      - "--experimental.plugins.jwt.modulename=github.com/agilezebra/jwt-middleware"
+      - "--experimental.plugins.jwt.version=v1.3.2"
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Dynamic config file mount (Adjust path if needed)
+      - ./dynamic:/etc/traefik/dynamic:ro
+    networks:
+      - proxy-network
+    deploy:
+      mode: global
+      placement:
+        constraints:
+          - node.role == manager
+
+  # --- DATABASES ---
+
+  db-user:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: db-user
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-user:/var/lib/postgresql/data
+    networks:
+      - proxy-network
+
+  db-device:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: db-device
+    ports:
+      - "5434:5432"
+    volumes:
+      - db-device:/var/lib/postgresql/data
+    networks:
+      - proxy-network
+
+  db-auth:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: db-auth
+    ports:
+      - "5435:5432"
+    volumes:
+      - db-auth:/var/lib/postgresql/data
+    networks:
+      - proxy-network
+
+  db-monitor:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: db-monitor
+    ports:
+      - "5436:5432"
+    volumes:
+      - db-monitor:/var/lib/postgresql/data
+    networks:
+      - proxy-network
+
+  db-chat:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: db-chat
+    ports:
+      - "5437:5432"
+    volumes:
+      - db-chat:/var/lib/postgresql/data
+    networks:
+      - proxy-network
+
+  # --- MICROSERVICES ---
+
+  user-microservice:
+    image: user_backend
+    environment:
+      - DB_IP=db-user
+      - DB_PORT=5432
+      - DB_DBNAME=db-user
+      - DB_USER=postgres
+      - DB_PASSWORD=root
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=darius
+      - RABBITMQ_PASSWORD=darius
+    networks:
+      - proxy-network
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.user-service.rule=Host(`localhost`) && PathPrefix(`/people`)"
+        - "traefik.http.routers.user-service.middlewares=cors-headers@file,jwt-verification@file"
+        - "traefik.http.services.user-service.loadbalancer.server.port=8080"
+
+  device-microservice:
+    image: device_backend
+    environment:
+      - DB_IP=db-device
+      - DB_PORT=5432
+      - DB_DBNAME=db-device
+      - DB_USER=postgres
+      - DB_PASSWORD=root
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=darius
+      - RABBITMQ_PASSWORD=darius
+    networks:
+      - proxy-network
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.device-service.rule=Host(`localhost`) && PathPrefix(`/device`)"
+        - "traefik.http.routers.device-service.middlewares=cors-headers@file,jwt-verification@file"
+        - "traefik.http.services.device-service.loadbalancer.server.port=8080"
+
+  auth-microservice:
+    image: auth_backend
+    environment:
+      - DB_IP=db-auth
+      - DB_PORT=5432
+      - DB_DBNAME=db-auth
+      - DB_USER=postgres
+      - DB_PASSWORD=root
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=darius
+      - RABBITMQ_PASSWORD=darius
+    networks:
+      - proxy-network
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.auth-service.rule=Host(`localhost`) && PathPrefix(`/auth`)"
+        - "traefik.http.routers.auth-service.middlewares=cors-headers@file"
+        - "traefik.http.services.auth-service.loadbalancer.server.port=8080"
+
+  chat-microservice:
+    image: chat_backend
+    environment:
+      - DB_IP=db-chat
+      - DB_PORT=5432
+      - DB_DBNAME=db-chat
+      - DB_USER=postgres
+      - DB_PASSWORD=root
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=darius
+      - RABBITMQ_PASSWORD=darius
+      - OLLAMA_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - proxy-network
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.chat-service.rule=Host(`localhost`) && PathPrefix(`/chat`)"
+        - "traefik.http.routers.chat-service.middlewares=cors-headers@file,jwt-verification@file"
+        - "traefik.http.services.chat-service.loadbalancer.server.port=8080"
+
+  websocket-microservice:
+    image: websocket_backend
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=darius
+      - RABBITMQ_PASSWORD=darius
+    networks:
+      - proxy-network
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.websocket-service.rule=Host(`localhost`) && PathPrefix(`/websocket`)"
+        - "traefik.http.routers.websocket-service.middlewares=cors-headers@file,strip-websocket-prefix@file"
+        - "traefik.http.services.websocket-service.loadbalancer.server.port=8080"
+
+  frontend-app:
+    image: frontend_app
+    networks:
+      - proxy-network
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.frontend.rule=Host(`localhost`)"
+        - "traefik.http.services.frontend.loadbalancer.server.port=80"
+
+  load-balancer-service:
+    image: load_balancer_backend
+    environment:
+      - APP_QUEUE_PARTITIONS=3
+      - SPRING_RABBITMQ_HOST=rabbitmq
+      - SPRING_RABBITMQ_PORT=5672
+      - SPRING_RABBITMQ_USERNAME=darius
+      - SPRING_RABBITMQ_PASSWORD=darius
+    networks: [ proxy-network ]
+    deploy:
+      replicas: 1
+
+
+  monitor-1:
+    image: monitor_backend
+    environment:
+      - DB_IP=db-monitor
+      - DB_PORT=5432
+      - DB_DBNAME=db-monitor
+      - DB_USER=postgres
+      - DB_PASSWORD=root
+      - CONSUMER_PARTITION=0
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=darius
+      - RABBITMQ_PASSWORD=darius
+    networks: [ proxy-network ]
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.monitor-1.rule=Host(`localhost`) && PathPrefix(`/monitor`)"
+        - "traefik.http.routers.monitor-1.middlewares=cors-headers@file,jwt-verification@file,strip-monitor-prefix@file"
+        - "traefik.http.services.monitor-1.loadbalancer.server.port=8080"
+
+  monitor-2:
+    image: monitor_backend
+    environment:
+      - DB_IP=db-monitor
+      - DB_PORT=5432
+      - DB_DBNAME=db-monitor
+      - DB_USER=postgres
+      - DB_PASSWORD=root
+      - CONSUMER_PARTITION=1
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=darius
+      - RABBITMQ_PASSWORD=darius
+    networks: [ proxy-network ]
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.monitor-2.rule=Host(`localhost`) && PathPrefix(`/monitor`)"
+        - "traefik.http.routers.monitor-2.middlewares=cors-headers@file,jwt-verification@file,strip-monitor-prefix@file"
+        - "traefik.http.services.monitor-2.loadbalancer.server.port=8080"
+
+  monitor-3:
+    image: monitor_backend
+    environment:
+      - DB_IP=db-monitor
+      - DB_PORT=5432
+      - DB_DBNAME=db-monitor
+      - DB_USER=postgres
+      - DB_PASSWORD=root
+      - CONSUMER_PARTITION=2
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_PORT=5672
+      - RABBITMQ_USER=darius
+      - RABBITMQ_PASSWORD=darius
+    networks: [ proxy-network ]
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.monitor-3.rule=Host(`localhost`) && PathPrefix(`/monitor`)"
+        - "traefik.http.routers.monitor-3.middlewares=cors-headers@file,jwt-verification@file,strip-monitor-prefix@file"
+        - "traefik.http.services.monitor-3.loadbalancer.server.port=8080"
+
+
+volumes:
+  db-user:
+  db-device:
+  db-auth:
+  db-monitor:
+  db-chat:
+  rabbitmq-lib:
+  rabbitmq-log:
+
+networks:
+  proxy-network:
+    driver: overlay

@@ -1,0 +1,188 @@
+/* General container styles */
+.container {
+    padding: 2rem;
+    color: #c5c6c7; /* Light text for dark background */
+    background-color: #1f2833; /* Main dark background */
+    min-height: 100vh;
+}
+
+/* Loading and Error states */
+.loadingState, .errorState {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+    font-size: 1.2rem;
+    color: #c5c6c7; /* Light text */
+}
+
+.errorState {
+    color: #ff6b6b; /* Bright red for error text */
+    background-color: rgba(255, 107, 107, 0.1); /* Subtle red background */
+    padding: 1rem;
+    border-radius: 4px;
+    border: 1px solid #ff6b6b;
+}
+
+/* Page Header */
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* "Create New" Button */
+.createButton {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1f2833; /* Dark text for contrast */
+    background-color: #45a29e; /* Primary accent color */
+    border: 1px solid #45a29e;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.createButton:hover {
+    background-color: #66fcf1; /* Brighter accent on hover */
+    border-color: #66fcf1;
+    color: #0b0c10;
+}
+
+/* Table container */
+.tableContainer {
+    overflow-x: auto;
+    border: 1px solid #45a29e; /* Accent color for border */
+    border-radius: 8px;
+    background-color: #0b0c10; /* Darker background for table area */
+}
+
+/* User Table styling */
+.userTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.userTable th, .userTable td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #1f2833; /* Use main background for subtle lines */
+}
+
+.userTable thead tr {
+    background-color: rgba(69, 162, 158, 0.2); /* Faded accent for header */
+}
+
+.userTable th {
+    font-weight: 600;
+    color: #66fcf1; /* Bright accent for header text */
+}
+
+/* Zebra striping for table rows */
+.userTable tbody tr {
+    background-color: #0b0c10;
+}
+
+.userTable tbody tr:nth-of-type(even) {
+    background-color: #1f2833; /* Alternate with main background color */
+}
+
+
+/* Table action headers and cells */
+.actionsHeader {
+    text-align: center;
+}
+
+.actionsCell {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Base style for action buttons in table */
+.actionButton {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.875rem;
+    background-color: transparent;
+    color: #c5c6c7;
+    border: 1px solid;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Edit Button */
+.editButton {
+    border-color: #45a29e;
+}
+
+.editButton:hover {
+    background-color: #45a29e;
+    color: #1f2833;
+}
+
+/* Delete Button */
+.deleteButton {
+    border-color: #dc3545;
+}
+
+.deleteButton:hover {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* Assign Button */
+.assignButton {
+    border-color: #ffc107;
+}
+
+.assignButton:hover {
+    background-color: #ffc107;
+    color: #1f2833;
+}
+
+
+.unassignButton {
+    background-color: #fbd38d; /* Soft Orange */
+    color: #744210;
+    border: 1px solid #f6ad55;
+}
+
+.unassignButton:hover {
+    background-color: #f6ad55;
+}
+
+.actionButton:hover {
+    opacity: 0.8;
+}
+
+.loadingState,
+.errorState {
+    text-align: center;
+    padding: 3rem;
+    font-size: 1.25rem;
+    color: #718096;
+}
+
+.errorState {
+    color: #e53e3e;
+}
+
+/* User Badge Styles */
+.assignedUserBadge {
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid #bee3f8;
+}
+
+.noUser {
+    color: #a0aec0;
+    font-style: italic;
+    font-size: 0.9rem;
+}

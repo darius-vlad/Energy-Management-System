@@ -1,0 +1,35 @@
+http:
+  middlewares:
+    jwt-verification:
+      plugin:
+        jwt:
+          secret: "yPWBkptOX1L1y8G1YO7IVCglJ2AidpnGikWIAe1QZCM2oPnNNiukdJcFtRJO4jPw"
+          headerMap:
+            - "X-User-Name": "sub"
+            - "X-User-Roles": "roles"
+            - "X-PERSON-ID": "personId"
+
+    cors-headers:
+      headers:
+        accessControlAllowCredentials: true
+        accessControlAllowOriginList:
+          - "http://localhost"
+        accessControlAllowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+        accessControlAllowHeaders: ["Origin", "Content-Type", "Accept", "Authorization", "X-Requested-With", "X-PERSON-ID", "X-User-Roles"]
+        accessControlMaxAge: 3600
+
+    strip-user-prefix:
+      stripPrefix:
+        prefixes: ["/people"]
+    strip-device-prefix:
+      stripPrefix:
+        prefixes: ["/device"]
+    strip-auth-prefix:
+      stripPrefix:
+        prefixes: ["/auth"]
+    strip-monitor-prefix:
+      stripPrefix:
+        prefixes: ["/monitor"]
+    strip-websocket-prefix:
+      stripPrefix:
+        prefixes: ["/websocket"]
